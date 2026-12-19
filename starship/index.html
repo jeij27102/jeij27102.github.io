@@ -452,6 +452,16 @@ dialog.sheet[open]{animation:sheetIn .4s cubic-bezier(.2,.7,.2,1)}
 .bda h4{font-family:var(--f-display);font-weight:700;font-size:1.1rem;margin:8px 0 10px}
 .bda ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:.9rem;color:var(--soft)}
 @media (max-width:760px){.bda{grid-template-columns:1fr}}
+
+.skills{display:flex;flex-direction:column;gap:clamp(16px,2.4vw,24px)}
+.skill{display:grid;grid-template-columns:minmax(160px,240px) 1fr 56px;align-items:center;gap:clamp(14px,2.2vw,28px)}
+.sk-h b{display:block;font-weight:800;font-size:clamp(.95rem,1.5vw,1.1rem);color:var(--ink);line-height:1.3}
+.sk-h i{display:block;font-style:normal;font-size:clamp(.72rem,1.05vw,.82rem);color:var(--muted);margin-top:3px;line-height:1.35}
+.sk-bar{height:12px;border-radius:999px;background:var(--line)}
+.sk-bar span{display:block;height:100%;border-radius:999px;background:var(--accent);width:var(--p);transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.pre .sk-bar span{width:0}
+.skill em{font-style:normal;font-weight:800;font-size:clamp(.85rem,1.3vw,1rem);color:var(--accent);text-align:right;white-space:nowrap}
+@media (max-width:640px){.skill{grid-template-columns:1fr 52px;grid-template-areas:"h p" "b b";row-gap:10px}.sk-h{grid-area:h}.skill em{grid-area:p}.sk-bar{grid-area:b}}
 </style>
 <style id="calm">
 /* ===== Calm edition: 차분한 에디토리얼 톤 =====
@@ -579,7 +589,7 @@ body{letter-spacing:-.01em}
 <header class="nav" id="nav"><div class="wrap">
   <a class="logo" href="#top"><svg><use href="#sp"/></svg>JEONG MINCHAE</a>
   <nav aria-label="섹션">
-    <a href="#about">About</a><a href="#projects">Projects</a><a class="opt" href="#results">Results</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#projects">Projects</a><a class="opt" href="#results">Tools</a><a href="#contact">Contact</a>
   </nav>
 </div></header>
 
@@ -1019,24 +1029,20 @@ body{letter-spacing:-.01em}
   </div>
 </div></section>
 
-<!-- KEY RESULTS -->
+<!-- TOOLS -->
 <section class="sec proj" id="results"><div class="wrap">
-  <div class="eyebrow"><span class="pill">Key Results</span></div>
-  <h2 class="h2">숫자로 보는<br>그동안의 경험</h2>
-  <p class="lead">프로젝트별 핵심 성과와 실제로 다뤄 본 툴</p>
-  <div class="kr">
-    <div class="stat rv"><em class="c-lav">01 팬덤 앨범</em><b data-count>188건</b><span>앨범 주문</span></div>
-    <div class="stat rv"><em class="c-lav">01 팬덤 앨범</em><b data-count>약 1,400명</b><span>프로젝트 X 계정 팔로워 (당시 기준)</span></div>
-    <div class="stat rv"><em class="c-lav">01 팬덤 앨범</em><b data-count>4.5%</b><span>생일 광고 클릭률</span></div>
-    <div class="stat rv"><em class="c-lav">01 팬덤 앨범</em><b data-count>100건+</b><span>해시태그 인증글</span></div>
-    <div class="stat rv"><em class="c-sky">02 3D 외주</em><b data-count>15회</b><span>3D 아바타 납품</span></div>
-    <div class="stat rv"><em class="c-sky">02 3D 외주</em><b data-count>14일</b><span>평균 제작 기간</span></div>
-    <div class="stat rv"><em class="c-mint">03 영상학회 6CC</em><b data-count>4개 역할</b><span>연출 · 조연출 · 아트 · 편집</span></div>
-    <div class="stat rv"><em class="c-mint">03 영상학회 6CC</em><b data-count>250명</b><span>배우 지원자 검토</span></div>
+  <div class="eyebrow"><span class="pill">Tools</span></div>
+  <h2 class="h2">실제로<br>다뤄 본 툴</h2>
+  <p class="lead">프로젝트에서 직접 쓴 것만 적었습니다.</p>
+  <div class="card skills rv">
+    <div class="skill"><div class="sk-h"><b>Photoshop</b><i>앨범 패키지 · 포스터 합성</i></div><div class="sk-bar"><span style="--p:80%"></span></div><em>80%</em></div>
+    <div class="skill"><div class="sk-h"><b>CapCut</b><i>숏폼 편집 · 키네틱 자막</i></div><div class="sk-bar"><span style="--p:80%"></span></div><em>80%</em></div>
+    <div class="skill"><div class="sk-h"><b>Premiere Pro</b><i>MV 컷 편집 · 색보정</i></div><div class="sk-bar"><span style="--p:70%"></span></div><em>70%</em></div>
+    <div class="skill"><div class="sk-h"><b>Blender</b><i>아바타 커스터마이징 · 소품 제작</i></div><div class="sk-bar"><span style="--p:60%"></span></div><em>60%</em></div>
+    <div class="skill"><div class="sk-h"><b>AI 활용</b><i>시안 제작 · 툴 제작 · 자료 분석</i></div><div class="sk-bar"><span style="--p:50%"></span></div><em>50%</em></div>
+    <div class="skill"><div class="sk-h"><b>Unity</b><i>와루도 씬 세팅 · ARKit52 표정</i></div><div class="sk-bar"><span style="--p:40%"></span></div><em>40%</em></div>
+    <div class="skill"><div class="sk-h"><b>Illustrator</b><i>기초 사용</i></div><div class="sk-bar"><span style="--p:20%"></span></div><em>20%</em></div>
   </div>
-  <div class="card tools rv"><div class="label">Tools</div><div class="chips">
-    <span class="chip">Photoshop</span><span class="chip">Illustrator</span><span class="chip">Premiere Pro</span><span class="chip">CapCut</span><span class="chip">Blender</span><span class="chip">Unity</span><span class="chip">Canva</span><span class="chip">Google Analytics (GAC)</span><span class="chip">AI 활용</span>
-  </div></div>
 </div></section>
 
 <!-- THANKS -->
